@@ -2,6 +2,33 @@
 
 [ext_resource type="Theme" uid="uid://c8vlucsy2aj3u" path="res://ui/main_theme.tres" id="1_t7e0r"]
 [ext_resource type="Script" uid="uid://kvolkosnoqop" path="res://ui/main_menu.gd" id="2_0dkrt"]
+[ext_resource type="Texture2D" uid="uid://2bng4v7eqn2v" path="res://assets/textures/objects/station-yellow.png" id="3_wk0pr"]
+
+[sub_resource type="Gradient" id="Gradient_181rd"]
+offsets = PackedFloat32Array(0, 0.52163464, 1)
+colors = PackedColorArray(0.22745098, 0.41960785, 0.18039216, 1, 0.29803923, 0.50980395, 0.23137255, 1, 0.3764706, 0.60784316, 0.28627452, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mqn2k"]
+frequency = 0.0015
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0dkrt"]
+noise = SubResource("FastNoiseLite_mqn2k")
+color_ramp = SubResource("Gradient_181rd")
+seamless = true
+seamless_blend_skirt = 0.693
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_181rd"]
+bg_color = Color(0.7100437, 0.5911078, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mqn2k"]
 
 [node name="MainMenu" type="Control" unique_id=1428958713]
 layout_mode = 3
@@ -13,7 +40,19 @@ grow_vertical = 2
 theme = ExtResource("1_t7e0r")
 script = ExtResource("2_0dkrt")
 
+[node name="Ground" type="TextureRect" parent="." unique_id=364868491]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_0dkrt")
+stretch_mode = 1
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1813594139]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +60,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.061570056, 0.40770218, 0.8659078, 1)
+
+[node name="GameNameTitle" type="Label" parent="." unique_id=96836686]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 142.0
+offset_right = 1351.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(0, 0.12941177, 1, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_181rd")
+text = "Sínre tesszük a logikát!"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=72296242]
 layout_mode = 1
@@ -32,6 +82,7 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1716959218]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_mqn2k")
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1323651682]
 layout_mode = 2
@@ -42,20 +93,41 @@ theme_override_constants/margin_bottom = 30
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1455250991]
 layout_mode = 2
-theme_override_constants/separation = 15
-
-[node name="GameNameTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=96836686]
-layout_mode = 2
-theme_override_font_sizes/font_size = 42
-text = "Sínre tesszük a logikát!"
+theme_override_constants/separation = 30
 
 [node name="StartButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=895935520]
+custom_minimum_size = Vector2(600, 100)
 layout_mode = 2
-text = "Játék indítása"
+theme_override_font_sizes/font_size = 40
+text = "▶ Játék indítása"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1147303501]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Level1Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1144376416]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "1. pálya"
+
+[node name="Level2Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=470534663]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "2. pálya"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=592098220]
+custom_minimum_size = Vector2(350, 80)
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Kilépés a játékból"
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=910847273]
+position = Vector2(957.99994, 885.99994)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_wk0pr")
+
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Level1Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Level2Button" to="." method="_on_level_2_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
