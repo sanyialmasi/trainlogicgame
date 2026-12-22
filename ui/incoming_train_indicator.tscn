@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bwdkv2p6np1qv"]
+
+[ext_resource type="Script" uid="uid://cy520awj1m564" path="res://ui/incoming_train_indicator.gd" id="1_woipc"]
+[ext_resource type="Theme" uid="uid://c8vlucsy2aj3u" path="res://ui/main_theme.tres" id="2_7nfjm"]
+
+[node name="IncomingTrainIndicator" type="Node2D" unique_id=897113099]
+script = ExtResource("1_woipc")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=395010993]
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_7nfjm")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=910078744]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=513708617]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.3882353, 1)
+theme_override_font_sizes/font_size = 28
+text = "🚂 ▶"

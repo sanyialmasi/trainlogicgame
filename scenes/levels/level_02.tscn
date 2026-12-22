@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://d0k6pcl7t0osu"]
+
+[ext_resource type="Script" uid="uid://cjeioyvi6ksfi" path="res://scenes/levels/level_02.gd" id="1_4hx2o"]
+[ext_resource type="PackedScene" uid="uid://bwdkv2p6np1qv" path="res://ui/incoming_train_indicator.tscn" id="2_km0xc"]
+[ext_resource type="PackedScene" uid="uid://7brtuo55ofad" path="res://scenes/objects/train.tscn" id="3_n536o"]
+[ext_resource type="Texture2D" uid="uid://dvpie27wpladf" path="res://assets/textures/trains/mk45-mozdony.png" id="4_m2jhg"]
+[ext_resource type="PackedScene" uid="uid://bjhweaiw38148" path="res://scenes/objects/rail_signal.tscn" id="5_q6ljp"]
+[ext_resource type="PackedScene" uid="uid://bhs6isdxncdrs" path="res://scenes/objects/track_switch.tscn" id="6_4dr30"]
+[ext_resource type="PackedScene" uid="uid://bnhwtrjoyjev2" path="res://scenes/objects/rail_barrier.tscn" id="7_dscar"]
+[ext_resource type="PackedScene" uid="uid://cmwo1rvfqmpab" path="res://scenes/objects/station_goal.tscn" id="8_01hg1"]
+[ext_resource type="Texture2D" uid="uid://cm3n83xu8rl4b" path="res://assets/textures/environment/pinewood.png" id="9_v5pqk"]
+[ext_resource type="Texture2D" uid="uid://b8loona0v4uhi" path="res://assets/textures/environment/tree-circle2.png" id="10_m2te4"]
+[ext_resource type="Texture2D" uid="uid://b8ja0p87rfjwc" path="res://assets/textures/environment/tree-circle5.png" id="11_kxbgd"]
+[ext_resource type="PackedScene" uid="uid://5b2wfcdpqbrg" path="res://ui/game_hud.tscn" id="12_lky54"]
+
+[sub_resource type="Gradient" id="Gradient_181rd"]
+offsets = PackedFloat32Array(0, 0.52163464, 1)
+colors = PackedColorArray(0.22745098, 0.41960785, 0.18039216, 1, 0.29803923, 0.50980395, 0.23137255, 1, 0.3764706, 0.60784316, 0.28627452, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mqn2k"]
+frequency = 0.0015
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jcjq6"]
+noise = SubResource("FastNoiseLite_mqn2k")
+color_ramp = SubResource("Gradient_181rd")
+seamless = true
+seamless_blend_skirt = 0.693
+
+[sub_resource type="Curve2D" id="Curve2D_m802k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -537, 500, 0, 0, 0, 0, 1640, 500)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_i2aat"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -245, 501, 0, 0, 0, 0, 2041, 500)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_2djvx"]
+_data = {
+"points": PackedVector2Array(-250, 0, 250, 0, 762, 502, -250, 0, 0, 0, 1410, 836, 0, 0, 0, 0, 1772, 835)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_4hx2o"]
+_data = {
+"points": PackedVector2Array(-250, 0, 250, 0, 841, 831.885, -250, 0, 0, 0, 1410, 500, 0, 0, 0, 0, 2100, 500)
+}
+point_count = 3
+
+[node name="Level02" type="Node2D" unique_id=1247308202]
+script = ExtResource("1_4hx2o")
+
+[node name="Ground" type="TextureRect" parent="." unique_id=1471462742]
+z_index = -10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 6.0
+offset_right = 1919.0
+offset_bottom = 1086.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_jcjq6")
+stretch_mode = 1
+
+[node name="IncomingIndicatorTop" parent="." unique_id=897113099 instance=ExtResource("2_km0xc")]
+position = Vector2(41, 264)
+
+[node name="IncomingIndicatorBottom" parent="." unique_id=953525654 instance=ExtResource("2_km0xc")]
+position = Vector2(37, 610)
+
+[node name="TopPath" type="Path2D" parent="." unique_id=806013658]
+position = Vector2(400, -147)
+curve = SubResource("Curve2D_m802k")
+
+[node name="Line2D" type="Line2D" parent="TopPath" unique_id=2084589082]
+
+[node name="Train1" parent="TopPath" unique_id=10743402 node_paths=PackedStringArray("assigned_signal", "assigned_switch", "assigned_goal") instance=ExtResource("3_n536o")]
+z_index = 10
+position = Vector2(-537, 500)
+train_texture = ExtResource("4_m2jhg")
+assigned_signal = NodePath("../../RailSignalTop")
+assigned_switch = NodePath("../../TrackSwitch")
+assigned_goal = NodePath("../../ExitGoal")
+
+[node name="BottomPath" type="Path2D" parent="." unique_id=724308082]
+position = Vector2(0, 185)
+curve = SubResource("Curve2D_i2aat")
+
+[node name="Line2D" type="Line2D" parent="BottomPath" unique_id=297288704]
+
+[node name="Train2" parent="BottomPath" unique_id=1224459489 node_paths=PackedStringArray("assigned_signal", "assigned_switch", "assigned_goal") instance=ExtResource("3_n536o")]
+z_index = 10
+position = Vector2(-245, 501)
+rotation = -0.0004374453
+train_texture = ExtResource("4_m2jhg")
+assigned_signal = NodePath("../../RailSignalBottom")
+assigned_switch = NodePath("../../TrackSwitch2")
+assigned_goal = NodePath("../../StationGoal")
+
+[node name="MergePath" type="Path2D" parent="." unique_id=1457126983]
+position = Vector2(328, -149)
+curve = SubResource("Curve2D_2djvx")
+
+[node name="Line2D" type="Line2D" parent="MergePath" unique_id=692586795]
+
+[node name="MergePath2" type="Path2D" parent="." unique_id=996464663]
+position = Vector2(-531, -147)
+curve = SubResource("Curve2D_4hx2o")
+
+[node name="Line2D" type="Line2D" parent="MergePath2" unique_id=1613374739]
+
+[node name="RailSignalTop" parent="." unique_id=461563530 instance=ExtResource("5_q6ljp")]
+position = Vector2(250, 353)
+
+[node name="RailSignalBottom" parent="." unique_id=2140280242 instance=ExtResource("5_q6ljp")]
+position = Vector2(250, 684)
+
+[node name="TrackSwitch" parent="." unique_id=656361100 node_paths=PackedStringArray("straight_path", "branch_path") instance=ExtResource("6_4dr30")]
+position = Vector2(1135, 297)
+scale = Vector2(0.5, 0.5)
+straight_path = NodePath("../TopPath")
+branch_path = NodePath("../MergePath")
+
+[node name="TrackSwitch2" parent="." unique_id=1835379483 node_paths=PackedStringArray("straight_path", "branch_path") instance=ExtResource("6_4dr30")]
+position = Vector2(356, 631)
+scale = Vector2(0.5, 0.5)
+straight_path = NodePath("../BottomPath")
+branch_path = NodePath("../MergePath2")
+
+[node name="RailBarrier" parent="." unique_id=212173070 instance=ExtResource("7_dscar")]
+visible = false
+position = Vector2(645.00006, 814)
+
+[node name="StationGoal" parent="." unique_id=2026654803 instance=ExtResource("8_01hg1")]
+position = Vector2(1578, 352)
+
+[node name="ExitGoal" parent="." unique_id=1283210965 instance=ExtResource("8_01hg1")]
+visible = false
+position = Vector2(1980, 686)
+
+[node name="Pinewood" type="Sprite2D" parent="." unique_id=1017553046]
+position = Vector2(321, 850.99994)
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("9_v5pqk")
+
+[node name="TreeCircle2" type="Sprite2D" parent="." unique_id=1157129751]
+position = Vector2(813, 150)
+scale = Vector2(0.122628726, 0.111197546)
+texture = ExtResource("10_m2te4")
+
+[node name="TreeCircle5" type="Sprite2D" parent="." unique_id=361103381]
+position = Vector2(947, 853)
+scale = Vector2(0.105, 0.105)
+texture = ExtResource("11_kxbgd")
+
+[node name="GameHud" parent="." unique_id=603502622 instance=ExtResource("12_lky54")]
+level_number_text = "2. Pálya"
+start_popup_title = "2. Pálya: Többvágány"
+start_popup_description = "2. Pálya leírása"
+bullet_tasks = "• Kezeld a jelzőket
+• Állítsd a váltót kitérőbe
+• Engedd be az alsó vonatot az állomásra"

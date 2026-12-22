@@ -4,7 +4,7 @@ extends CanvasLayer
 @export var start_popup_title: String = "1. Pálya: Gyakorló"
 @export_multiline var start_popup_description: String = "1. Pálya leírása"
 @export_multiline var bullet_tasks: String = "• Zárd le a sorompót\n• Állítsd a váltót egyenesbe\n• Engedd be a vonatot az 1-es peronra"
-
+@export_file("*.tscn") var next_level_scene: String = ""
 
 @onready var dimmer: ColorRect = $Control/DarkOverlay
 
@@ -88,3 +88,9 @@ func _update_dimmer() -> void:
 	else:
 		tween.tween_property(dimmer, "modulate:a", 0.0, 0.15)
 		tween.tween_callback(func(): dimmer.visible = false)
+
+
+func _on_next_level_button_pressed() -> void:
+	if next_level_scene != "":
+		get_tree().paused = false
+		get_tree().change_scene_to_file(next_level_scene)

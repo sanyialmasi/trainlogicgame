@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://bjy7xxyoqyas8" path="res://ui/game_hud.gd" id="1_5bps4"]
 [ext_resource type="Theme" uid="uid://c8vlucsy2aj3u" path="res://ui/main_theme.tres" id="1_yi54v"]
 [ext_resource type="Texture2D" uid="uid://wcgktfnenw37" path="res://icon.svg" id="2_io01e"]
+[ext_resource type="Texture2D" uid="uid://bh37f2gsc1kmy" path="res://assets/textures/objects/lever.png" id="4_trchv"]
+[ext_resource type="Texture2D" uid="uid://dlpmm3tql4ueg" path="res://assets/textures/objects/signal-red.png" id="5_0ewuq"]
+[ext_resource type="Texture2D" uid="uid://dmvivc82suxbu" path="res://assets/textures/objects/boom-barrier-up.png" id="6_jkcro"]
+[ext_resource type="Texture2D" uid="uid://dvpie27wpladf" path="res://assets/textures/trains/mk45-mozdony.png" id="7_rhklm"]
+[ext_resource type="Texture2D" uid="uid://ddqcg3vuxs73a" path="res://assets/textures/objects/station-green.png" id="8_vbisr"]
 
 [node name="GameHud" type="CanvasLayer" unique_id=1489769498]
 process_mode = 3
@@ -205,6 +210,131 @@ text = "Vasúti Tudástár"
 [node name="TabContainer" type="TabContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1637691527]
 layout_mode = 2
 
+[node name="TabContainer2" type="TabContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=118634296]
+custom_minimum_size = Vector2(560, 280)
+layout_mode = 2
+theme_override_constants/side_margin = 20
+current_tab = 0
+
+[node name="Váltó" type="MarginContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2" unique_id=144626229]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Váltó" unique_id=1200959490]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Váltó/HBoxContainer" unique_id=345343576]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("4_trchv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Váltó/HBoxContainer" unique_id=1391365168]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A váltó leírása."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Jelző" type="MarginContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2" unique_id=1326253844]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Jelző" unique_id=879471147]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Jelző/HBoxContainer" unique_id=1540529619]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("5_0ewuq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Jelző/HBoxContainer" unique_id=1075739837]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A jelző leírása."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Sorompó" type="MarginContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2" unique_id=1935881432]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Sorompó" unique_id=673838206]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Sorompó/HBoxContainer" unique_id=801670645]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("6_jkcro")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Sorompó/HBoxContainer" unique_id=907864619]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A sorompó leírása."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Mozdony" type="MarginContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2" unique_id=2122879274]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Mozdony" unique_id=747161928]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Mozdony/HBoxContainer" unique_id=1595230599]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("7_rhklm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Mozdony/HBoxContainer" unique_id=1036019989]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A mozdony leírása."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Állomás" type="MarginContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2" unique_id=1897830237]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Állomás" unique_id=78548872]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Állomás/HBoxContainer" unique_id=1911728672]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("8_vbisr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Állomás/HBoxContainer" unique_id=852154123]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Az állomás leírása."
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="CloseEncyclopediaButton" type="Button" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1468786376]
 layout_mode = 2
 text = "Bezárás"
@@ -254,6 +384,10 @@ layout_mode = 2
 text = "Főmenü
 "
 
+[node name="NextLevelButton" type="Button" parent="Control/EndPopup/PanelContainer/MarginContainer/VBoxContainer/PopupButtons" unique_id=194692858]
+layout_mode = 2
+text = "Következő pálya"
+
 [connection signal="pressed" from="Control/TopLeftBar/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="Control/TopLeftBar/HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="Control/BottomRightBar/EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]
@@ -261,3 +395,4 @@ text = "Főmenü
 [connection signal="pressed" from="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/CloseEncyclopediaButton" to="." method="_on_close_encyclopedia_button_pressed"]
 [connection signal="pressed" from="Control/EndPopup/PanelContainer/MarginContainer/VBoxContainer/PopupButtons/PopupRestartButton" to="." method="_on_popup_restart_button_pressed"]
 [connection signal="pressed" from="Control/EndPopup/PanelContainer/MarginContainer/VBoxContainer/PopupButtons/PopupMenuButton" to="." method="_on_popup_menu_button_pressed"]
+[connection signal="pressed" from="Control/EndPopup/PanelContainer/MarginContainer/VBoxContainer/PopupButtons/NextLevelButton" to="." method="_on_next_level_button_pressed"]

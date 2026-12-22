@@ -8,6 +8,7 @@
 size = Vector2(1232.6426, 1533.4557)
 
 [node name="RailBarrier" type="Area2D" unique_id=212173070]
+z_index = 6
 scale = Vector2(0.05, 0.05)
 script = ExtResource("1_jbvu7")
 open_texture = ExtResource("2_w6kjt")
