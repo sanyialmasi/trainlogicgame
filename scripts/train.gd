@@ -4,7 +4,6 @@ extends PathFollow2D
 @export var train_texture: Texture2D
 
 @export var assigned_signal: RailSignal
-@export var assigned_switch: TrackSwitch
 @export var assigned_goal: StationGoal
 
 signal level_completed(message: String)
@@ -34,18 +33,30 @@ func _process(delta: float) -> void:
 
 	if is_stopped:
 		return
-
+		
+	var previous_progress := progress
 	progress += speed * delta
+	_check_switches(previous_progress)
+	
+func _check_switches(previous_progress: float) -> void:
+	var path := get_parent() as Path2D
+	for track_switch: TrackSwitch in get_tree().get_nodes_in_group("switches"):
+		var junction: Vector2 = track_switch.get_junction_position()
+		var local_junction := path.to_local(junction)
+		var offset := path.curve.get_closest_offset(local_junction)
+		if path.curve.sample_baked(offset).distance_to(local_junction) > 5.0:
+			continue
+		if previous_progress < offset - 1.0 and progress >= offset - 1.0:
+			var next_path: Path2D = track_switch.get_active_path()
+			if next_path != null and next_path != path:
+				_switch_to_path(next_path, junction, maxf(progress - offset, 0.0))
+			return
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is RailSignal:
 		current_signal = area
 		if not area.is_green:
 			is_stopped = true
-	elif area is TrackSwitch and (assigned_switch == null or area == assigned_switch):
-		var next_path: Path2D = area.get_active_path()
-		if next_path != null:
-			call_deferred("_switch_to_path", next_path)
 	elif area is RailBarrier:
 		if not area.is_closed:
 			is_stopped = true
@@ -64,8 +75,6 @@ func _on_area_exited(area: Area2D) -> void:
 	if area == current_signal:
 		current_signal = null
 		
-func _switch_to_path(next_path: Path2D) -> void:
-	var current_global_pos: Vector2 = global_position
+func _switch_to_path(next_path: Path2D, junction: Vector2, overshoot: float) -> void:
 	reparent(next_path, false)
-	var local_pos: Vector2 = next_path.to_local(current_global_pos)
-	progress = next_path.curve.get_closest_offset(local_pos)
+	progress = next_path.curve.get_closest_offset(next_path.to_local(junction)) + overshoot

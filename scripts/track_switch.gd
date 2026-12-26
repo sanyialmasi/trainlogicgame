@@ -11,6 +11,7 @@ const MAIN_THEME := preload("res://ui/main_theme.tres")
 var _active_bubble: PanelContainer = null
 
 func _ready() -> void:
+	add_to_group("switches")
 	update_visuals()
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
@@ -30,6 +31,9 @@ func toggle_switch() -> void:
 func update_visuals() -> void:
 	$Sprite2D.flip_h = not is_branching
 	$Sprite2D.modulate = Color.WHITE
+
+func get_junction_position() -> Vector2:
+	return branch_path.to_global(branch_path.curve.get_point_position(0))
 
 func get_active_path() -> Path2D:
 	return branch_path if is_branching else straight_path

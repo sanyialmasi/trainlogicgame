@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7brtuo55ofad"]
 
 [ext_resource type="Script" uid="uid://da25bvqoamdsk" path="res://scripts/train.gd" id="1_0uvhi"]
-[ext_resource type="Texture2D" uid="uid://wcgktfnenw37" path="res://icon.svg" id="1_3ur6n"]
+[ext_resource type="Texture2D" uid="uid://nouidln7d1uq" path="res://assets/textures/trains/MK45.png" id="2_0uvhi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jcjq6"]
 
@@ -11,10 +11,11 @@ script = ExtResource("1_0uvhi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=947440215]
 position = Vector2(0, -18)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_3ur6n")
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_0uvhi")
 
 [node name="SensorArea" type="Area2D" parent="." unique_id=296440728]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SensorArea" unique_id=1609414032]
+position = Vector2(57, 1)
 shape = SubResource("RectangleShape2D_jcjq6")

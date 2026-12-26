@@ -23,9 +23,15 @@ extends CanvasLayer
 @onready var start_title: Label = $Control/StartPopup/PanelContainer2/PanelContainer/VBoxContainer/StartTitle
 @onready var start_description: Label = $Control/StartPopup/PanelContainer2/PanelContainer/VBoxContainer/StartDescription
 
+@onready var next_level_button: Button = $Control/EndPopup/PanelContainer/MarginContainer/VBoxContainer/PopupButtons/NextLevelButton
+
+
+var dialog: DialogBox
+var _story_active: bool = false
+
 func _ready() -> void:
 	level_title_label.text = level_number_text
-	task_list_label.text = bullet_tasks
+	task_list_label.text = "Menetrend"
 	start_title.text = start_popup_title
 	start_description.text = start_popup_description
 	
@@ -34,6 +40,54 @@ func _ready() -> void:
 	encyclopedia_popup.visible = false
 	end_popup.visible = false
 	get_tree().paused = true
+	
+
+func tell_story(lines: Array) -> void:
+	start_popup.visible = false
+	_update_dimmer()
+	dialog = DialogBox.new()
+	$Control.add_child(dialog)
+	$Control.move_child(dialog, dimmer.get_index())
+	dialog.hide()
+
+	var key: String = get_parent().scene_file_path
+	if not SaveManager.seen_stories.has(key):
+		get_tree().paused = true
+		_story_active = true
+		await dialog.tell(lines)
+		_story_active = false
+		SaveManager.seen_stories[key] = true
+		dialog.hide()
+	get_tree().paused = false
+
+
+const GOAL_COLORS: Array[Color] = [Color(0.1, 0.45, 0.95), Color(0.92, 0.45, 0.0)]
+
+func setup_goals(trains: Array) -> void:
+	var list: Node = task_list_label.get_parent().get_parent()
+	for i in trains.size():
+		var train: Train = trains[i]
+		var color: Color = GOAL_COLORS[i % GOAL_COLORS.size()]
+		_add_badge(train, i + 1, color, Vector2.ZERO)
+		_add_badge(train.assigned_goal, i + 1, color)
+
+		var row := Label.new()
+		row.text = "%d. vonat  ➜  %s" % [i + 1, train.assigned_goal.station_name]
+		row.add_theme_color_override("font_color", color.lightened(0.35))
+		row.add_theme_color_override("font_outline_color", Color.BLACK)
+		row.add_theme_constant_override("outline_size", 6)
+		row.add_theme_font_size_override("font_size", 24)
+		list.add_child(row)
+		train.level_completed.connect(func(_message: String): row.text += "  Kész")
+
+func _add_badge(target: Node2D, number: int, color: Color, badge_offset: Vector2 = Vector2.ZERO) -> void:
+	var badge := GoalBadge.new()
+	badge.target = target
+	badge.number = number
+	badge.color = color
+	badge.offset = badge_offset
+	get_parent().add_child(badge)
+
 
 func _on_start_level_button_pressed() -> void:
 	start_popup.visible = false
@@ -47,14 +101,20 @@ func _on_encyclopedia_button_pressed() -> void:
 
 func _on_close_encyclopedia_button_pressed() -> void:
 	encyclopedia_popup.visible = false
-	if not start_popup.visible and not end_popup.visible:
+	if not start_popup.visible and not end_popup.visible and not _story_active:
 		get_tree().paused = false
 		_update_dimmer()
+
+	if dialog != null:
+		dialog.hide()
 
 func show_end_popup(success: bool, message: String) -> void:
 	result_title.text = "Sikerült!" if success else "Próbáld újra!"
 	result_title.modulate = Color.LIGHT_GREEN if success else Color.SALMON
 	result_message.text = message
+	if success:
+		SaveManager.complete_level(level_number_text.to_int())
+	next_level_button.visible = success and next_level_scene != ""
 	end_popup.visible = true
 	get_tree().paused = true
 	_update_dimmer()

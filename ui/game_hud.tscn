@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://bjy7xxyoqyas8" path="res://ui/game_hud.gd" id="1_5bps4"]
 [ext_resource type="Theme" uid="uid://c8vlucsy2aj3u" path="res://ui/main_theme.tres" id="1_yi54v"]
 [ext_resource type="Texture2D" uid="uid://wcgktfnenw37" path="res://icon.svg" id="2_io01e"]
-[ext_resource type="Texture2D" uid="uid://bh37f2gsc1kmy" path="res://assets/textures/objects/lever.png" id="4_trchv"]
-[ext_resource type="Texture2D" uid="uid://dlpmm3tql4ueg" path="res://assets/textures/objects/signal-red.png" id="5_0ewuq"]
-[ext_resource type="Texture2D" uid="uid://dmvivc82suxbu" path="res://assets/textures/objects/boom-barrier-up.png" id="6_jkcro"]
-[ext_resource type="Texture2D" uid="uid://dvpie27wpladf" path="res://assets/textures/trains/mk45-mozdony.png" id="7_rhklm"]
-[ext_resource type="Texture2D" uid="uid://ddqcg3vuxs73a" path="res://assets/textures/objects/station-green.png" id="8_vbisr"]
+[ext_resource type="Texture2D" uid="uid://dh4ihvsa5arih" path="res://assets/textures/objects/ValtoJobb.png" id="4_0ewuq"]
+[ext_resource type="Texture2D" uid="uid://buev1y65103un" path="res://assets/textures/objects/JelzoPiros.png" id="5_jkcro"]
+[ext_resource type="Texture2D" uid="uid://ca650erls80hc" path="res://assets/textures/objects/SorompoSzabad.png" id="6_rhklm"]
+[ext_resource type="Texture2D" uid="uid://nouidln7d1uq" path="res://assets/textures/trains/MK45.png" id="7_vbisr"]
+[ext_resource type="Texture2D" uid="uid://n0flm725cy5q" path="res://assets/textures/objects/Vasutallomas2.png" id="8_gagg7"]
 
 [node name="GameHud" type="CanvasLayer" unique_id=1489769498]
 process_mode = 3
@@ -207,9 +207,6 @@ theme_override_constants/separation = 15
 layout_mode = 2
 text = "Vasúti Tudástár"
 
-[node name="TabContainer" type="TabContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1637691527]
-layout_mode = 2
-
 [node name="TabContainer2" type="TabContainer" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=118634296]
 custom_minimum_size = Vector2(560, 280)
 layout_mode = 2
@@ -227,7 +224,7 @@ theme_override_constants/separation = 20
 [node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Váltó/HBoxContainer" unique_id=345343576]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture = ExtResource("4_trchv")
+texture = ExtResource("4_0ewuq")
 expand_mode = 1
 stretch_mode = 5
 
@@ -251,7 +248,7 @@ theme_override_constants/separation = 20
 [node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Jelző/HBoxContainer" unique_id=1540529619]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture = ExtResource("5_0ewuq")
+texture = ExtResource("5_jkcro")
 expand_mode = 1
 stretch_mode = 5
 
@@ -275,7 +272,7 @@ theme_override_constants/separation = 20
 [node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Sorompó/HBoxContainer" unique_id=801670645]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture = ExtResource("6_jkcro")
+texture = ExtResource("6_rhklm")
 expand_mode = 1
 stretch_mode = 5
 
@@ -299,7 +296,7 @@ theme_override_constants/separation = 20
 [node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Mozdony/HBoxContainer" unique_id=1595230599]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture = ExtResource("7_rhklm")
+texture = ExtResource("7_vbisr")
 expand_mode = 1
 stretch_mode = 5
 
@@ -323,7 +320,7 @@ theme_override_constants/separation = 20
 [node name="TextureRect" type="TextureRect" parent="Control/EncyclopediaPopup/PanelContainer/MarginContainer/VBoxContainer/TabContainer2/Állomás/HBoxContainer" unique_id=1911728672]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture = ExtResource("8_vbisr")
+texture = ExtResource("8_gagg7")
 expand_mode = 1
 stretch_mode = 5
 
