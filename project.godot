@@ -13,7 +13,7 @@ config_version=5
 config/name="trainlogicgame"
 run/main_scene="uid://b8qfdf0dteul5"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://6cglrtof5vbx"
 
 [autoload]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwdkv2p6np1qv"]
 
-[ext_resource type="Script" uid="uid://cy520awj1m564" path="res://ui/incoming_train_indicator.gd" id="1_woipc"]
+[ext_resource type="Script" uid="uid://cy520awj1m564" path="res://scripts/incoming_train_indicator.gd" id="1_woipc"]
 [ext_resource type="Theme" uid="uid://c8vlucsy2aj3u" path="res://ui/main_theme.tres" id="2_7nfjm"]
 
 [node name="IncomingTrainIndicator" type="Node2D" unique_id=897113099]

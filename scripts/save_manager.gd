@@ -4,6 +4,7 @@ const SAVE_PATH := "user://save.cfg"
 const LEVELS: Array[String] = [
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
+	"res://scenes/levels/level_03.tscn"
 ]
 
 var unlocked_level: int = 1

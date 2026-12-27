@@ -73,10 +73,10 @@ texture = SubResource("NoiseTexture2D_jcjq6")
 stretch_mode = 1
 
 [node name="IncomingIndicatorTop" parent="." unique_id=897113099 instance=ExtResource("2_km0xc")]
-position = Vector2(41, 264)
+position = Vector2(28, 203)
 
 [node name="IncomingIndicatorBottom" parent="." unique_id=953525654 instance=ExtResource("2_km0xc")]
-position = Vector2(37, 610)
+position = Vector2(29, 549)
 
 [node name="TopPath" type="Path2D" parent="." unique_id=806013658]
 position = Vector2(400, -147)
@@ -156,16 +156,19 @@ position = Vector2(1980, 686)
 station_name = "Kijárat"
 
 [node name="Pinewood" type="Sprite2D" parent="." unique_id=1017553046]
+visible = false
 position = Vector2(321, 850.99994)
 scale = Vector2(0.035, 0.035)
 texture = ExtResource("9_v5pqk")
 
 [node name="TreeCircle2" type="Sprite2D" parent="." unique_id=1157129751]
+visible = false
 position = Vector2(813, 150)
 scale = Vector2(0.122628726, 0.111197546)
 texture = ExtResource("10_m2te4")
 
 [node name="TreeCircle5" type="Sprite2D" parent="." unique_id=361103381]
+visible = false
 position = Vector2(947, 853)
 scale = Vector2(0.105, 0.105)
 texture = ExtResource("11_kxbgd")
@@ -177,3 +180,4 @@ start_popup_description = "2. Pálya leírása"
 bullet_tasks = "• Kezeld a jelzőket
 • Állítsd a váltót kitérőbe
 • Engedd be az alsó vonatot az állomásra"
+next_level_scene = "uid://b78yocv3u54lf"

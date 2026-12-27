@@ -63,7 +63,7 @@ texture = SubResource("NoiseTexture2D_jcjq6")
 stretch_mode = 1
 
 [node name="IncomingTrainIndicator" parent="." unique_id=897113099 instance=ExtResource("4_jmes4")]
-position = Vector2(11, 428)
+position = Vector2(29, 354)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=624874180]
 visible = false
@@ -120,16 +120,19 @@ is_correct_destination = false
 station_name = "2-es peron"
 
 [node name="Pinewood" type="Sprite2D" parent="." unique_id=1017553046]
+visible = false
 position = Vector2(332, 757)
 scale = Vector2(0.035, 0.035)
 texture = ExtResource("8_t0hvh")
 
 [node name="TreeCircle2" type="Sprite2D" parent="." unique_id=1157129751]
+visible = false
 position = Vector2(533, 205.00003)
 scale = Vector2(0.122628726, 0.111197546)
 texture = ExtResource("9_r72dd")
 
 [node name="TreeCircle5" type="Sprite2D" parent="." unique_id=361103381]
+visible = false
 position = Vector2(974, 757.99994)
 scale = Vector2(0.105, 0.105)
 texture = ExtResource("10_ijn0p")

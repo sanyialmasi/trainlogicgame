@@ -103,10 +103,8 @@ func _on_close_encyclopedia_button_pressed() -> void:
 	encyclopedia_popup.visible = false
 	if not start_popup.visible and not end_popup.visible and not _story_active:
 		get_tree().paused = false
-		_update_dimmer()
+	_update_dimmer()
 
-	if dialog != null:
-		dialog.hide()
 
 func show_end_popup(success: bool, message: String) -> void:
 	result_title.text = "Sikerült!" if success else "Próbáld újra!"
@@ -115,6 +113,8 @@ func show_end_popup(success: bool, message: String) -> void:
 	if success:
 		SaveManager.complete_level(level_number_text.to_int())
 	next_level_button.visible = success and next_level_scene != ""
+	if dialog != null:
+		dialog.hide()
 	end_popup.visible = true
 	get_tree().paused = true
 	_update_dimmer()

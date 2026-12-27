@@ -22,6 +22,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var leftward := cos(rotation) < 0.0
+	$Sprite2D.flip_v = leftward
+	$Sprite2D.position.y = 18.0 if leftward else -18.0
 	for other in get_tree().get_nodes_in_group("trains"):
 		if other != self and global_position.distance_to(other.global_position) < 130.0:
 			is_stopped = true

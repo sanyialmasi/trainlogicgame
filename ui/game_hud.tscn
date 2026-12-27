@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://5b2wfcdpqbrg"]
 
-[ext_resource type="Script" uid="uid://bjy7xxyoqyas8" path="res://ui/game_hud.gd" id="1_5bps4"]
+[ext_resource type="Script" uid="uid://bjy7xxyoqyas8" path="res://scripts/game_hud.gd" id="1_5bps4"]
 [ext_resource type="Theme" uid="uid://c8vlucsy2aj3u" path="res://ui/main_theme.tres" id="1_yi54v"]
-[ext_resource type="Texture2D" uid="uid://wcgktfnenw37" path="res://icon.svg" id="2_io01e"]
+[ext_resource type="Texture2D" uid="uid://bnb51d60kerib" path="res://assets/textures/ui-textures/fomenu-ikon.png" id="3_vbisr"]
 [ext_resource type="Texture2D" uid="uid://dh4ihvsa5arih" path="res://assets/textures/objects/ValtoJobb.png" id="4_0ewuq"]
+[ext_resource type="Texture2D" uid="uid://gvqel5ceypd8" path="res://assets/textures/ui-textures/ujra-ikon.png" id="4_gagg7"]
+[ext_resource type="Texture2D" uid="uid://do2ym325nlvl1" path="res://assets/textures/ui-textures/menetrend-ikon.png" id="5_fpw7v"]
 [ext_resource type="Texture2D" uid="uid://buev1y65103un" path="res://assets/textures/objects/JelzoPiros.png" id="5_jkcro"]
+[ext_resource type="Texture2D" uid="uid://coxaqh0wy0b7f" path="res://assets/textures/ui-textures/vasuti-tudastar-ikon.png" id="6_5kygl"]
 [ext_resource type="Texture2D" uid="uid://ca650erls80hc" path="res://assets/textures/objects/SorompoSzabad.png" id="6_rhklm"]
 [ext_resource type="Texture2D" uid="uid://nouidln7d1uq" path="res://assets/textures/trains/MK45.png" id="7_vbisr"]
 [ext_resource type="Texture2D" uid="uid://n0flm725cy5q" path="res://assets/textures/objects/Vasutallomas2.png" id="8_gagg7"]
@@ -40,14 +43,14 @@ theme_override_constants/separation = 10
 custom_minimum_size = Vector2(130, 48)
 layout_mode = 2
 text = "Főmenü"
-icon = ExtResource("2_io01e")
+icon = ExtResource("3_vbisr")
 expand_icon = true
 
 [node name="RestartButton" type="Button" parent="Control/TopLeftBar/HBoxContainer" unique_id=1939014199]
 custom_minimum_size = Vector2(130, 48)
 layout_mode = 2
 text = "Újra"
-icon = ExtResource("2_io01e")
+icon = ExtResource("4_gagg7")
 expand_icon = true
 
 [node name="TopCenterBar" type="MarginContainer" parent="Control" unique_id=1606090974]
@@ -104,7 +107,7 @@ layout_mode = 2
 [node name="TextureRect" type="TextureRect" parent="Control/TaskCheckList/PanelContainer/MarginContainer/VBoxContainer/HeaderBox" unique_id=1228879698]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-texture = ExtResource("2_io01e")
+texture = ExtResource("5_fpw7v")
 expand_mode = 1
 
 [node name="TaskListLabel" type="Label" parent="Control/TaskCheckList/PanelContainer/MarginContainer/VBoxContainer/HeaderBox" unique_id=229691833]
@@ -132,7 +135,7 @@ theme_override_constants/margin_bottom = 15
 custom_minimum_size = Vector2(200, 52)
 layout_mode = 2
 text = "Vasúti Tudástár"
-icon = ExtResource("2_io01e")
+icon = ExtResource("6_5kygl")
 expand_icon = true
 
 [node name="DarkOverlay" type="ColorRect" parent="Control" unique_id=205981766]
