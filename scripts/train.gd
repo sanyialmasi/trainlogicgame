@@ -17,6 +17,7 @@ func _ready() -> void:
 	add_to_group("trains")
 	if train_texture != null:
 		$Sprite2D.texture = train_texture
+		$Sprite2D.scale = Vector2.ONE * 0.05 * (2688.0 / train_texture.get_width())
 	$SensorArea.area_entered.connect(_on_area_entered)
 	$SensorArea.area_exited.connect(_on_area_exited)
 

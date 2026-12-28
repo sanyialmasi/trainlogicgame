@@ -157,6 +157,7 @@ start_popup_description = "2. Pálya leírása"
 bullet_tasks = "• Kezeld a jelzőket
 • Állítsd a váltót kitérőbe
 • Engedd be az alsó vonatot az állomásra"
+next_level_scene = "uid://j0wc8unnl38h"
 
 [node name="RailBarrierTop" parent="." unique_id=212173070 instance=ExtResource("10_jeigf")]
 position = Vector2(987, 405)

@@ -72,12 +72,18 @@ func setup_goals(trains: Array) -> void:
 		_add_badge(train.assigned_goal, i + 1, color)
 
 		var row := Label.new()
-		row.text = "%d. vonat  ➜  %s" % [i + 1, train.assigned_goal.station_name]
+		row.text = "%d. %s  ➜  %s" % [i + 1, train.get_meta("title", "vonat"), train.assigned_goal.station_name]
 		row.add_theme_color_override("font_color", color.lightened(0.35))
 		row.add_theme_color_override("font_outline_color", Color.BLACK)
 		row.add_theme_constant_override("outline_size", 6)
 		row.add_theme_font_size_override("font_size", 24)
-		list.add_child(row)
+		if train.has_meta("electric"):
+			var box := HBoxContainer.new()
+			box.add_child(PowerIcon.new(train.get_meta("electric")))
+			box.add_child(row)
+			list.add_child(box)
+		else:
+			list.add_child(row)
 		train.level_completed.connect(func(_message: String): row.text += "  Kész")
 
 func _add_badge(target: Node2D, number: int, color: Color, badge_offset: Vector2 = Vector2.ZERO) -> void:

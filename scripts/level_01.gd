@@ -4,7 +4,6 @@ extends Node2D
 @onready var game_hud: CanvasLayer = $GameHud
 @onready var incoming_indicator: IncomingTrainIndicator = $IncomingTrainIndicator
 
-var _active_highlight_line: Line2D = null
 var _pulse_time: float = 0.0
 
 const HIGHLIGHT_ACTIVE_COLOR := Color(0.0, 0.95, 1.0, 0.85)

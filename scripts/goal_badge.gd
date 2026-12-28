@@ -41,3 +41,5 @@ func _draw() -> void:
 	var baseline_y := (font.get_ascent(font_size) - font.get_descent(font_size)) * 0.5
 	var text_color := Color(1.0, 0.97, 0.90) # Törtfehér / krém
 	draw_string(font, Vector2(-RADIUS, baseline_y), text, HORIZONTAL_ALIGNMENT_CENTER, RADIUS * 2.0, font_size, text_color)
+	if is_instance_valid(target) and target.has_meta("electric"):
+		PowerIcon.paint(self, Vector2(RADIUS * 2.1, 0), RADIUS * 0.85, target.get_meta("electric"))
